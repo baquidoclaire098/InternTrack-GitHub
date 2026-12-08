@@ -1,0 +1,502 @@
+/* =========================================
+   SUPERVISOR MANAGEMENT MAIN CONTENT
+========================================= */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    margin-left: 0;
+    padding: 28px;
+    font-family: inherit;
+    background: var(--page-bg);
+    color: var(--text);
+}
+
+/* =========================================
+   SUPERVISOR BANNER
+========================================= */
+
+.main .supervisor-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 155px;
+    padding: 30px 35px;
+    margin-bottom: 25px;
+    background: linear-gradient(110deg, #ff7100, #ff9b45);
+    border-radius: 16px;
+    color: white;
+    overflow: hidden;
+}
+
+.main .supervisor-banner::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    right: -60px;
+    top: -100px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.main .supervisor-banner::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    right: 100px;
+    bottom: -140px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.main .supervisor-banner-content {
+    position: relative;
+    z-index: 1;
+}
+
+.main .supervisor-banner h1 {
+    margin: 0 0 12px;
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+}
+
+.main .supervisor-banner p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.main .supervisor-banner-icon {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    margin-left: 25px;
+    color: white;
+    opacity: 0.85;
+}
+
+/* =========================================
+   CONTENT CARDS
+========================================= */
+
+.main .card {
+    min-height: 0;
+    padding: 25px;
+    margin-bottom: 25px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+}
+
+.main .muted {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* =========================================
+   SECTION HEADERS
+========================================= */
+
+.main .supervisor-section-header {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.main .supervisor-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    background: #fff0e2;
+    color: #ff7100;
+    border-radius: 10px;
+}
+
+.main .supervisor-section-header h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.main .supervisor-count {
+    margin-left: auto;
+    padding: 7px 14px;
+    background: #fff0e2;
+    color: #c45a00;
+    border: 1px solid #ffd7b5;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+.main .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.main table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.main th,
+.main td {
+    padding: 15px;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.main th {
+    background: #fff0e2;
+    color: #9a4600;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.main td {
+    color: var(--text);
+}
+
+.main tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.main tbody tr:hover {
+    background: #fff8f2;
+}
+
+.main tbody td:first-child {
+    font-weight: 600;
+}
+
+.main td[colspan] {
+    padding: 25px;
+    text-align: center;
+    color: var(--muted);
+}
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.main .empty-cell {
+    padding: 30px 20px;
+}
+
+.main .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 100px;
+    color: #94a3b8;
+}
+
+.main .empty-state p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.main tr:has(.empty-cell):hover {
+    background: transparent;
+}
+
+/* =========================================
+   ACCOUNT STATUS BADGES
+========================================= */
+
+.main .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: #e5e7eb;
+    color: #475569;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.main .status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.main .status-active {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.main .status-pending {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.main .status-rejected {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.main .status-inactive {
+    background: #e5e7eb;
+    color: #64748b;
+}
+
+/* =========================================
+   APPROVE AND REJECT BUTTONS
+========================================= */
+
+.main .actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.main .actions form {
+    display: inline-flex;
+    margin: 0;
+}
+
+.main .actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 9px 13px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
+}
+
+.main .actions button.approve {
+    background: #15803d;
+}
+
+.main .actions button.approve:hover {
+    background: #166534;
+    transform: translateY(-1px);
+}
+
+.main .actions button.reject {
+    background: #dc2626;
+}
+
+.main .actions button.reject:hover {
+    background: #b91c1c;
+    transform: translateY(-1px);
+}
+
+.main .actions button:active {
+    transform: translateY(0);
+}
+
+.main .actions button:focus-visible {
+    outline: 2px solid #ff7100;
+    outline-offset: 3px;
+}
+
+/* =========================================
+   SUCCESS AND ERROR MESSAGES
+========================================= */
+
+.main .notice {
+    padding: 15px 18px;
+    margin-bottom: 20px;
+    background: #dcfce7;
+    color: #15803d;
+    border-left: 4px solid #16a34a;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.main .error {
+    padding: 15px 18px;
+    margin-bottom: 20px;
+    background: #fee2e2;
+    color: #b91c1c;
+    border-left: 4px solid #dc2626;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.dark-mode .main {
+    background: var(--page-bg);
+    color: var(--text);
+}
+
+body.dark-mode .main .card {
+    background: var(--white);
+    border-color: var(--border);
+    box-shadow: none;
+}
+
+body.dark-mode .main .supervisor-section-icon {
+    background: #4a2e1b;
+    color: #ff9b45;
+}
+
+body.dark-mode .main .supervisor-count {
+    background: #4a2e1b;
+    color: #ffb77c;
+    border-color: #624126;
+}
+
+body.dark-mode .main th {
+    background: #38291f;
+    color: #ffb77c;
+}
+
+body.dark-mode .main tbody tr:hover {
+    background: rgba(255, 113, 0, 0.07);
+}
+
+body.dark-mode .main tr:has(.empty-cell):hover {
+    background: transparent;
+}
+
+body.dark-mode .main .empty-state {
+    color: #64748b;
+}
+
+body.dark-mode .main .status {
+    background: #343a45;
+    color: #cbd5e1;
+}
+
+body.dark-mode .main .status-active {
+    background: #163c29;
+    color: #86efac;
+}
+
+body.dark-mode .main .status-pending {
+    background: #4a2e1b;
+    color: #fdba74;
+}
+
+body.dark-mode .main .status-rejected {
+    background: #452525;
+    color: #fca5a5;
+}
+
+body.dark-mode .main .status-inactive {
+    background: #343a45;
+    color: #94a3b8;
+}
+
+body.dark-mode .main .notice {
+    background: #193b29;
+    color: #86efac;
+}
+
+body.dark-mode .main .error {
+    background: #452525;
+    color: #fca5a5;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 850px) {
+
+    .main {
+        padding: 18px;
+    }
+
+    .main .supervisor-banner {
+        padding: 25px;
+    }
+
+    .main .supervisor-banner h1 {
+        font-size: 23px;
+    }
+
+    .main .supervisor-banner-icon svg {
+        width: 70px;
+        height: 70px;
+    }
+
+    .main .card {
+        padding: 18px;
+    }
+
+    .main .supervisor-section-header h2 {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .main {
+        padding: 12px;
+    }
+
+    .main .supervisor-banner {
+        padding: 22px;
+    }
+
+    .main .supervisor-banner h1 {
+        font-size: 21px;
+    }
+
+    .main .supervisor-banner-icon {
+        display: none;
+    }
+
+    .main .card {
+        padding: 15px;
+    }
+
+    .main .supervisor-count {
+        margin-left: 0;
+    }
+}

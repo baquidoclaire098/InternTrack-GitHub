@@ -1,0 +1,42 @@
+# Private configuration and credentials
+/config/mail_credentials.php
+/config/recaptcha.php
+/config/database_credentials.php
+/internship_private/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+
+# Private uploads and student records
+/internship_uploads/
+/uploads/
+/profile_photos/
+
+# Composer dependencies
+/vendor/
+
+# Database backups
+*.sql
+!/database/interntrack_structure.sql
+*.zip
+*.gz
+*.rar
+*.7z
+/backups/
+
+# Testing and temporary files
+/test_mail.php
+*.log
+*.tmp
+*.bak
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Outdated coordinator invitation generator
+/setup/generate_coordinator_invite.php

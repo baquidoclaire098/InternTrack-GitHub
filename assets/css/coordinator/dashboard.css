@@ -1,0 +1,635 @@
+/* =========================================
+   COORDINATOR DASHBOARD MAIN CONTENT
+========================================= */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    margin-left: 0;
+    padding: 28px;
+    font-family: inherit;
+    background: var(--page-bg);
+    color: var(--text);
+}
+
+/* =========================================
+   WELCOME BANNER
+========================================= */
+
+.main .dashboard-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 155px;
+    padding: 30px 35px;
+    margin-bottom: 25px;
+    background: linear-gradient(110deg, #ff7100, #ff9b45);
+    border-radius: 16px;
+    color: white;
+    overflow: hidden;
+}
+
+.main .dashboard-banner::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    right: -60px;
+    top: -100px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.main .dashboard-banner::after {
+    content: "";
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    right: 100px;
+    bottom: -140px;
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.main .dashboard-banner-content {
+    position: relative;
+    z-index: 1;
+}
+
+.main .dashboard-banner h1 {
+    margin: 0 0 12px;
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+}
+
+.main .dashboard-banner p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.main .dashboard-banner-icon {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    margin-left: 25px;
+    color: white;
+    opacity: 0.85;
+}
+
+/* =========================================
+   STATISTICS CARDS
+========================================= */
+
+.main .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.main .stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+    min-height: 115px;
+    padding: 20px;
+    background: #fff3e8;
+    border: 1px solid #ffd7b5;
+    border-radius: 14px;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.main .stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 113, 0, 0.12);
+}
+
+.main .stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    background: #ffe2c8;
+    color: #ff7100;
+    border-radius: 12px;
+}
+
+.main .stat-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.main .stat-card p {
+    margin: 0 0 8px;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.main .stat-card h2 {
+    margin: 0;
+    color: #111827;
+    font-size: 28px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   DASHBOARD CONTENT CARDS
+========================================= */
+
+.main .card {
+    min-height: 0;
+    padding: 25px;
+    margin-bottom: 25px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.03);
+}
+
+/* =========================================
+   SECTION HEADERS
+========================================= */
+
+.main .dashboard-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 18px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.main .dashboard-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.main .dashboard-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    background: #fff0e2;
+    color: #ff7100;
+    border-radius: 10px;
+}
+
+.main .dashboard-section-title h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* =========================================
+   SECTION BUTTONS
+========================================= */
+
+.main .section-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 15px;
+    margin: 0;
+    background: transparent;
+    color: #d95f00;
+    border: 1px solid #ff7100;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+.main .section-link:hover {
+    background: #ff7100;
+    color: white;
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+.main .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.main table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.main .assignments-card table {
+    min-width: 800px;
+}
+
+.main .progress-card table,
+.main .evaluations-card table {
+    min-width: 600px;
+}
+
+.main th,
+.main td {
+    padding: 15px;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+}
+
+.main th {
+    background: #fff0e2;
+    color: #9a4600;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.main td {
+    color: var(--text);
+}
+
+.main tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.main tbody tr:hover {
+    background: #fff8f2;
+}
+
+.main tbody td:first-child {
+    font-weight: 600;
+}
+
+.main td[colspan] {
+    padding: 25px;
+    color: var(--muted);
+    text-align: center;
+}
+
+/* =========================================
+   INTERNSHIP STATUS BADGES
+========================================= */
+
+.main .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: #e5e7eb;
+    color: #475569;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.main .status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+.main .status-active {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.main .status-transferred {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+.main .status-completed {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.main .status-pending {
+    background: #fef3c7;
+    color: #a16207;
+}
+
+.main .status-cancelled,
+.main .status-rejected {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* =========================================
+   INTERNSHIP PROGRESS BAR
+========================================= */
+
+.main .progress-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 150px;
+}
+
+.main progress.progress-track {
+    display: block;
+    flex: 1;
+    width: 100%;
+    min-width: 80px;
+    height: 10px;
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.main progress.progress-track::-webkit-progress-bar {
+    background: #e5e7eb;
+    border-radius: 20px;
+}
+
+.main progress.progress-track::-webkit-progress-value {
+    background: linear-gradient(90deg, #ff7100, #ff9b45);
+    border-radius: 20px;
+}
+
+.main progress.progress-track::-moz-progress-bar {
+    background: linear-gradient(90deg, #ff7100, #ff9b45);
+    border-radius: 20px;
+}
+
+.main .progress-text {
+    min-width: 45px;
+    margin: 0;
+    color: #d95f00;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* =========================================
+   EVALUATION RATING BADGE
+========================================= */
+
+.main .rating-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    background: #fff0db;
+    color: #b45309;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.main .rating-badge svg {
+    color: #f59e0b;
+}
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.main .error {
+    padding: 15px 18px;
+    margin-bottom: 20px;
+    background: #fee2e2;
+    color: #b91c1c;
+    border-left: 4px solid #dc2626;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+body.dark-mode .main {
+    background: var(--page-bg);
+    color: var(--text);
+}
+
+body.dark-mode .main .stat-card {
+    background: #30241d;
+    border-color: #624126;
+}
+
+body.dark-mode .main .stat-icon,
+body.dark-mode .main .dashboard-section-icon {
+    background: #4a2e1b;
+    color: #ff9b45;
+}
+
+body.dark-mode .main .stat-card p {
+    color: var(--muted);
+}
+
+body.dark-mode .main .stat-card h2 {
+    color: var(--text);
+}
+
+body.dark-mode .main .card {
+    background: var(--white);
+    border-color: var(--border);
+    box-shadow: none;
+}
+
+body.dark-mode .main th {
+    background: #38291f;
+    color: #ffb77c;
+}
+
+body.dark-mode .main tbody tr:hover {
+    background: rgba(255, 113, 0, 0.07);
+}
+
+body.dark-mode .main .section-link {
+    color: #ff9b45;
+    border-color: #ff7100;
+}
+
+body.dark-mode .main .section-link:hover {
+    background: #ff7100;
+    color: white;
+}
+
+body.dark-mode .main .status {
+    background: #343a45;
+    color: #cbd5e1;
+}
+
+body.dark-mode .main .status-active {
+    background: #163c29;
+    color: #86efac;
+}
+
+body.dark-mode .main .status-transferred {
+    background: #4a2e1b;
+    color: #fdba74;
+}
+
+body.dark-mode .main .status-completed {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+body.dark-mode .main .status-pending {
+    background: #493817;
+    color: #fde68a;
+}
+
+body.dark-mode .main .status-cancelled,
+body.dark-mode .main .status-rejected {
+    background: #452525;
+    color: #fca5a5;
+}
+
+body.dark-mode .main progress.progress-track {
+    background: #353b46;
+}
+
+body.dark-mode .main progress.progress-track::-webkit-progress-bar {
+    background: #353b46;
+}
+
+body.dark-mode .main .progress-text {
+    color: #ff9b45;
+}
+
+body.dark-mode .main .rating-badge {
+    background: #49321c;
+    color: #fcd34d;
+}
+
+body.dark-mode .main .error {
+    background: #452525;
+    color: #fca5a5;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1400px) {
+
+    .main .stat-card {
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .main .stat-icon {
+        width: 44px;
+        height: 44px;
+    }
+
+    .main .stat-icon svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .main .stat-card h2 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 1200px) {
+
+    .main .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+
+    .main {
+        padding: 18px;
+    }
+
+    .main .dashboard-banner {
+        padding: 25px;
+    }
+
+    .main .dashboard-banner h1 {
+        font-size: 23px;
+    }
+
+    .main .dashboard-banner-icon svg {
+        width: 70px;
+        height: 70px;
+    }
+
+    .main .card {
+        padding: 18px;
+    }
+
+    .main .dashboard-section-title h2 {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .main {
+        padding: 12px;
+    }
+
+    .main .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .main .dashboard-banner {
+        padding: 22px;
+    }
+
+    .main .dashboard-banner h1 {
+        font-size: 21px;
+    }
+
+    .main .dashboard-banner-icon {
+        display: none;
+    }
+
+    .main .dashboard-section-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .main .section-link {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .main .card {
+        padding: 15px;
+    }
+}

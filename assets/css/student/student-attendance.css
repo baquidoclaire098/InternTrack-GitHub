@@ -1,0 +1,915 @@
+/* =========================================
+   ATTENDANCE PAGE
+========================================= */
+
+.attendance-page {
+    padding: 0;
+    min-height: 100%;
+}
+
+.attendance-page-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #111827;
+    font-size: 26px;
+    font-weight: 750;
+    margin: 0 0 20px;
+}
+
+/* General SVG Icons */
+
+.attendance-page svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.attendance-heading-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: #fff0e4;
+    color: #ff7100;
+    border-radius: 11px;
+}
+
+/* =========================================
+   PERSONAL QR CODE CARD
+========================================= */
+
+.attendance-card.qr-section {
+    background: transparent;
+    padding: 0;
+    margin-bottom: 24px;
+}
+
+ .personal-code-card {
+    position: relative;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    background: #ffffff;
+    border: 1px solid #ff7100;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+    box-sizing: border-box;
+}
+
+/* Orange Header */
+
+.qr-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(
+        110deg,
+        #ff7100,
+        #ff902e
+    );
+    color: #ffffff;
+    padding: 20px 26px;
+}
+
+.qr-card-header h2 {
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.qr-card-header svg {
+    width: 27px;
+    height: 27px;
+}
+
+/* =========================================
+   QR CARD TWO COLUMN LAYOUT
+========================================= */
+
+.qr-card-body {
+    position: relative;
+    display: grid;
+    grid-template-columns: 42% 58%;
+    align-items: center;
+    padding: 30px 26px;
+    background: #ffffff;
+    isolation: isolate;
+    overflow: hidden;
+}
+
+/* Decorative Orange Waves */
+
+.qr-card-body::before {
+    content: "";
+    position: absolute;
+    width: 110%;
+    height: 180px;
+    left: -35%;
+    bottom: -130px;
+    background: #ffdcc0;
+    border-radius: 50%;
+    transform: rotate(8deg);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.qr-card-body::after {
+    content: "";
+    position: absolute;
+    width: 85%;
+    height: 170px;
+    right: -20%;
+    bottom: -135px;
+    background: #ffb477;
+    border-radius: 50%;
+    transform: rotate(-10deg);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* =========================================
+   LEFT SIDE - QR CODE
+========================================= */
+
+.qr-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    padding: 10px 25px 10px 5px;
+    min-width: 0;
+}
+
+/* QR Frame */
+
+.qr-frame {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 250px;
+    max-width: 100%;
+    aspect-ratio: 1 / 1;
+    padding: 15px;
+    background: #ffffff;
+    border: 1px solid #ffdcc0;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px rgba(255, 113, 0, 0.10);
+    box-sizing: border-box;
+}
+
+.qr-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Scanner Style Corners */
+
+.qr-corner {
+    position: absolute;
+    width: 28px;
+    height: 28px;
+    border-color: #ff7100;
+    border-style: solid;
+    border-width: 0;
+    pointer-events: none;
+}
+
+.qr-corner.top-left {
+    top: 7px;
+    left: 7px;
+    border-top-width: 4px;
+    border-left-width: 4px;
+    border-top-left-radius: 10px;
+}
+
+.qr-corner.top-right {
+    top: 7px;
+    right: 7px;
+    border-top-width: 4px;
+    border-right-width: 4px;
+    border-top-right-radius: 10px;
+}
+
+.qr-corner.bottom-left {
+    bottom: 7px;
+    left: 7px;
+    border-bottom-width: 4px;
+    border-left-width: 4px;
+    border-bottom-left-radius: 10px;
+}
+
+.qr-corner.bottom-right {
+    bottom: 7px;
+    right: 7px;
+    border-bottom-width: 4px;
+    border-right-width: 4px;
+    border-bottom-right-radius: 10px;
+}
+
+/* Download QR Button */
+
+.download-qr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    background: #ff7100;
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 22px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.download-qr-btn svg {
+    width: 19px;
+    height: 19px;
+}
+
+.download-qr-btn:hover {
+    background: #ea580c;
+    box-shadow: 0 4px 12px rgba(255, 113, 0, 0.2);
+}
+
+.download-qr-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   RIGHT SIDE - STUDENT INFORMATION
+========================================= */
+
+.qr-right {
+    border-left: 1px solid #e1e7ef;
+    padding: 10px 10px 10px 30px;
+    min-width: 0;
+}
+
+/* Student Information Heading */
+
+.student-info-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.student-info-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    background: #fff0e4;
+    color: #ff7100;
+    border-radius: 50%;
+}
+
+.student-info-avatar svg {
+    width: 26px;
+    height: 26px;
+}
+
+.student-info-heading h3 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #111827;
+    margin: 0;
+}
+
+/* Student Information Rows */
+
+.student-info {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.student-info p {
+    display: grid;
+    grid-template-columns: 42px 95px minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    background: #fff5ec;
+    border: 1px solid #ffe3cc;
+    border-radius: 11px;
+    padding: 12px 14px;
+    margin: 0;
+}
+
+.student-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    background: #ffe4cc;
+    color: #ff7100;
+    border-radius: 9px;
+}
+
+.student-info-icon svg {
+    width: 21px;
+    height: 21px;
+}
+
+.student-info p strong {
+    color: #475569;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.student-info-value {
+    color: #111827;
+    font-size: 15px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   QR CARD FOOTER
+========================================= */
+
+.qr-card-footer {
+    padding: 14px 24px;
+    background: #fff0e4;
+    border-top: 1px solid #ffdcc0;
+}
+
+.qr-instruction {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: center;
+    margin: 0;
+}
+
+.qr-instruction svg {
+    color: #ff7100;
+    width: 20px;
+    height: 20px;
+}
+
+/* =========================================
+   ATTENDANCE HISTORY
+========================================= */
+
+.attendance-history-card {
+    background: #ffffff;
+    border: 1px solid #e1e7ef;
+    border-radius: 18px;
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+}
+
+.attendance-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #111827;
+    font-size: 21px;
+    font-weight: 700;
+    margin: 0 0 20px;
+}
+
+/* Table Container */
+
+.attendance-page .table-wrapper {
+    overflow-x: auto;
+    border: 1px solid #e1e7ef;
+    border-radius: 11px;
+}
+
+.attendance-table {
+    width: 100%;
+    min-width: 680px;
+    border-collapse: collapse;
+}
+
+/* Orange Table Header */
+
+.attendance-table thead {
+    background: #ff7100;
+}
+
+.attendance-table th {
+    background: #ff7100;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 17px 15px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.attendance-th {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.attendance-th svg {
+    width: 18px;
+    height: 18px;
+}
+
+/* Table Body */
+
+.attendance-table td {
+    padding: 20px 15px;
+    color: #374151;
+    font-size: 14px;
+    border-bottom: 1px solid #e1e7ef;
+    white-space: nowrap;
+}
+
+.attendance-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.attendance-table tbody tr:nth-child(even) {
+    background: #fffaf5;
+}
+
+.attendance-table tbody tr:hover {
+    background: #fff3e8;
+}
+
+/* Attendance Status */
+
+.attendance-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.attendance-status.status-verified {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.attendance-status.status-other {
+    background: #fff0e4;
+    color: #ea580c;
+}
+
+.attendance-status svg {
+    width: 15px;
+    height: 15px;
+}
+
+.attendance-table .attendance-empty {
+    text-align: center;
+    color: #64748b;
+    padding: 35px 20px;
+}
+
+/* =========================================
+   WAITING FOR INTERNSHIP ASSIGNMENT
+========================================= */
+
+.attendance-page .waiting-card {
+    background: #ffffff;
+    border: 1px solid #e1e7ef;
+    border-radius: 18px;
+    padding: 55px 30px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.06);
+    max-width: 750px;
+    margin: 35px auto;
+}
+
+.attendance-page .waiting-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 85px;
+    height: 85px;
+    background: #fff0e4;
+    border-radius: 50%;
+    font-size: 40px;
+    margin: 0 auto 22px;
+}
+
+.attendance-page .waiting-card h2 {
+    color: #111827;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.attendance-page .waiting-card p {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 550px;
+    margin: 0 auto 15px;
+}
+
+.attendance-page .waiting-label {
+    display: inline-block;
+    background: #fff0e4;
+    color: #ea580c;
+    padding: 9px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 15px;
+}
+
+/* QR Error */
+
+.qr-error {
+    background: #fee2e2;
+    color: #991b1b;
+    padding: 16px;
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .qr-card-body {
+        grid-template-columns: 40% 60%;
+        padding: 24px 18px;
+    }
+
+    .qr-right {
+        padding-left: 20px;
+    }
+
+    .student-info p {
+        grid-template-columns: 38px minmax(0, 1fr);
+        gap: 5px 10px;
+    }
+
+    .student-info-icon {
+        grid-row: span 2;
+        width: 38px;
+        height: 38px;
+    }
+
+    .student-info-value {
+        grid-column: 2;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .qr-card-body {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 22px;
+    }
+
+    .qr-left {
+        padding: 5px;
+    }
+
+    .qr-right {
+        border-left: none;
+        border-top: 1px solid #e1e7ef;
+        padding: 24px 0 0;
+    }
+
+    .qr-card-header {
+        padding: 16px 18px;
+    }
+
+    .qr-card-header h2 {
+        font-size: 17px;
+    }
+
+    .attendance-history-card {
+        padding: 16px;
+    }
+
+    .attendance-page-heading {
+        font-size: 23px;
+    }
+
+    .qr-card-footer {
+        padding: 14px;
+    }
+
+    .qr-instruction {
+        text-align: left;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .qr-frame {
+        width: 220px;
+    }
+
+    .student-info-heading h3 {
+        font-size: 18px;
+    }
+
+    .attendance-page .waiting-card {
+        padding: 35px 18px;
+    }
+}
+
+.qr-download-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 20px auto 0;
+}
+
+.qr-download-wrapper .download-qr-btn {
+    margin: 0 auto;
+}
+
+/* =========================================
+   ATTENDANCE MOTIVATIONAL BANNER
+========================================= */
+
+.attendance-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 100%;
+    min-height: 165px;
+    padding: 28px;
+    margin-bottom: 24px;
+    box-sizing: border-box;
+    background: linear-gradient(
+        110deg,
+        #ffffff,
+        #fff0e3
+    );
+    border: 1px solid #ffd0a6;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+/* Decorative Waves */
+
+.attendance-banner::before {
+    content: "";
+    position: absolute;
+    width: 400px;
+    height: 160px;
+    right: -90px;
+    bottom: -110px;
+    background: #ffd8b4;
+    border-radius: 50%;
+    transform: rotate(-12deg);
+}
+
+.attendance-banner::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 120px;
+    right: -70px;
+    bottom: -90px;
+    background: #ffb574;
+    border-radius: 50%;
+    transform: rotate(-12deg);
+}
+
+/* Left Icon */
+
+.attendance-banner-icon {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    flex-shrink: 0;
+    background: #ffe3ca;
+    color: #ff7100;
+    border-radius: 16px;
+}
+
+/* Banner Text */
+
+.attendance-banner-text {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    min-width: 0;
+}
+
+.attendance-banner-text h2 {
+    margin: 0 0 10px;
+    color: #111827;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.attendance-banner-text p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Right Illustration */
+
+.attendance-banner-decoration {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #ff7100;
+}
+
+/* Responsive Design */
+
+@media (max-width: 750px) {
+
+    .attendance-banner {
+        min-height: 140px;
+        padding: 22px;
+        gap: 14px;
+    }
+
+    .attendance-banner-text h2 {
+        font-size: 22px;
+    }
+
+    .attendance-banner-text p {
+        font-size: 13px;
+    }
+
+    .attendance-banner-decoration {
+        display: none;
+    }
+
+    .attendance-banner-icon {
+        width: 50px;
+        height: 50px;
+    }
+
+}
+
+/* =========================================
+   ATTENDANCE - DARK MODE
+========================================= */
+
+/* MOTIVATIONAL BANNER */
+
+body.dark-mode .attendance-banner {
+    background: linear-gradient(120deg, #20242d, #35271e);
+    border-color: #59402c;
+}
+
+body.dark-mode .attendance-banner::before {
+    background: #49301e;
+}
+
+body.dark-mode .attendance-banner::after {
+    background: #60391d;
+}
+
+body.dark-mode .attendance-banner-icon {
+    background: #3d2d22;
+    color: #ff7100;
+}
+
+body.dark-mode .attendance-banner-text h2 {
+    color: #f3f4f6;
+}
+
+body.dark-mode .attendance-banner-text p {
+    color: #aeb9c8;
+}
+
+body.dark-mode .attendance-banner-decoration circle {
+    fill: #35271e;
+}
+
+/* ATTENDANCE HISTORY */
+
+body.dark-mode .attendance-history-card {
+    background: #20242d;
+    border-color: #353b46;
+    box-shadow: none;
+}
+
+body.dark-mode .attendance-section-heading {
+    color: #f3f4f6;
+}
+
+body.dark-mode .attendance-heading-icon {
+    background: #3d2d22;
+    color: #ff7100;
+}
+
+/* TABLE CONTAINER */
+
+body.dark-mode .attendance-page .table-wrapper {
+    background: #20242d;
+    border-color: #353b46;
+}
+
+/* TABLE HEADER */
+
+body.dark-mode .attendance-table th {
+    background: #ff7100;
+    color: #ffffff;
+}
+
+/* TABLE RECORDS */
+
+body.dark-mode .attendance-table tbody tr {
+    background: #20242d;
+}
+
+body.dark-mode .attendance-table td {
+    color: #e2e8f0;
+    border-color: #353b46;
+}
+
+body.dark-mode .attendance-table tbody tr:nth-child(even) {
+    background: #292e38;
+}
+
+body.dark-mode .attendance-table tbody tr:hover {
+    background: #303744;
+}
+
+/* ATTENDANCE STATUS */
+
+body.dark-mode .attendance-status.status-verified {
+    background: #153a2a;
+    color: #4ade80;
+}
+
+body.dark-mode .attendance-status.status-other {
+    background: #3d2d22;
+    color: #ff9b45;
+}
+
+/* EMPTY ATTENDANCE RECORDS */
+
+body.dark-mode .attendance-table .attendance-empty {
+    color: #aeb9c8;
+}
+
+/* WAITING FOR INTERNSHIP ASSIGNMENT */
+
+body.dark-mode .attendance-page .waiting-card {
+    background: #20242d;
+    border-color: #353b46;
+    box-shadow: none;
+}
+
+body.dark-mode .attendance-page .waiting-icon {
+    background: #3d2d22;
+}
+
+body.dark-mode .attendance-page .waiting-card h2 {
+    color: #f3f4f6;
+}
+
+body.dark-mode .attendance-page .waiting-card p {
+    color: #aeb9c8;
+}
+
+body.dark-mode .attendance-page .waiting-label {
+    background: #3d2d22;
+    color: #ff9b45;
+}

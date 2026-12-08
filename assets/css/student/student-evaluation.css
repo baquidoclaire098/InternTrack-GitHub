@@ -1,0 +1,857 @@
+/* ========================================
+   STUDENT EVALUATION & FEEDBACK
+======================================== */
+
+.evaluation-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    padding: 24px;
+    min-width: 0;
+}
+
+/* ========================================
+   EVALUATION BANNER
+======================================== */
+
+.evaluation-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    min-height: 155px;
+    padding: 28px;
+    overflow: hidden;
+    background: linear-gradient(
+        110deg,
+        #fffaf5,
+        #ffe4cc
+    );
+    border: 1px solid #ffd1aa;
+    border-radius: 16px;
+}
+
+.evaluation-banner::before,
+.evaluation-banner::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.evaluation-banner::before {
+    width: 400px;
+    height: 300px;
+    right: -100px;
+    bottom: -190px;
+    background: #ffc18b;
+    opacity: 0.5;
+}
+
+.evaluation-banner::after {
+    width: 320px;
+    height: 250px;
+    right: -120px;
+    bottom: -170px;
+    background: #ff9b45;
+    opacity: 0.35;
+}
+
+.evaluation-banner-icon {
+    position: relative;
+    z-index: 2;
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffe6d0;
+    color: #ff7100;
+    border-radius: 16px;
+}
+
+.evaluation-banner-text {
+    position: relative;
+    z-index: 2;
+    max-width: 75%;
+}
+
+.evaluation-banner-text h1 {
+    margin: 0 0 10px;
+    font-size: 27px;
+    font-weight: 750;
+    color: #111827;
+}
+
+.evaluation-banner-text p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #786252;
+}
+
+.evaluation-banner-decoration {
+    position: absolute;
+    right: 35px;
+    top: 50%;
+    transform: translateY(-50%) rotate(12deg);
+    color: #ed8b40;
+    opacity: 0.65;
+    z-index: 1;
+}
+
+/* ========================================
+   MAIN SECTION CONTAINERS
+======================================== */
+
+.evaluation-info-card,
+.evaluation-summary-section,
+.evaluation-records-section {
+    background: #ffffff;
+    border: 1px solid #e1e7ef;
+    border-radius: 15px;
+    padding: 24px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035);
+}
+
+.evaluation-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0 0 20px;
+    font-size: 19px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.evaluation-heading-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #fff0e3;
+    color: #ff7100;
+    border-radius: 10px;
+}
+
+/* ========================================
+   STUDENT INFORMATION
+======================================== */
+
+.evaluation-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.evaluation-info-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px;
+    background: #fff8f1;
+    border: 1px solid #ffe0c4;
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.evaluation-info-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffe9d5;
+    color: #ff7100;
+    border-radius: 10px;
+}
+
+.evaluation-info-item p {
+    margin: 0 0 6px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.evaluation-info-item strong {
+    font-size: 15px;
+    color: #111827;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   EVALUATION SUMMARY
+======================================== */
+
+.evaluation-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.evaluation-summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px;
+    background: linear-gradient(
+        145deg,
+        #ffffff,
+        #fff0e3
+    );
+    border: 1px solid #ffdbbc;
+    border-bottom: 4px solid #ff9b45;
+    border-radius: 13px;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.evaluation-summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(255, 113, 0, 0.10);
+}
+
+.evaluation-summary-icon {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffe5ce;
+    color: #ff7100;
+    border-radius: 12px;
+}
+
+.evaluation-summary-text p {
+    margin: 0 0 10px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.evaluation-summary-text h2 {
+    margin: 0 0 8px;
+    color: #ed6c00;
+    font-size: 30px;
+    font-weight: 750;
+}
+
+.evaluation-summary-text small {
+    font-size: 12px;
+    color: #64748b;
+}
+
+/* ========================================
+   PERFORMANCE EVALUATION RECORDS
+======================================== */
+
+.evaluation-record-card {
+    padding: 24px;
+    border: 1px solid #f0d9c6;
+    border-left: 4px solid #ff9b45;
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.evaluation-record-card + .evaluation-record-card {
+    margin-top: 20px;
+}
+
+.evaluation-record-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #ffe4ce;
+}
+
+.evaluation-record-info {
+    min-width: 0;
+}
+
+.evaluation-record-info h3 {
+    margin: 0 0 15px;
+    color: #111827;
+    font-size: 17px;
+}
+
+.evaluation-record-info p {
+    margin: 8px 0;
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.evaluation-record-info strong {
+    color: #374151;
+}
+
+/* ========================================
+   OVERALL RATING
+======================================== */
+
+.evaluation-overall {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 155px;
+    padding: 18px 24px;
+    background: #fff4e9;
+    border: 1px solid #ffdfc2;
+    border-radius: 12px;
+}
+
+.evaluation-overall small {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.evaluation-overall-score {
+    color: #ed6c00;
+    font-size: 34px;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.evaluation-overall-score span {
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.evaluation-rating-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 14px;
+    background: #ffe2c7;
+    color: #b95000;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ========================================
+   PERFORMANCE BREAKDOWN
+======================================== */
+
+.evaluation-record-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: 28px;
+    padding-top: 24px;
+}
+
+.evaluation-breakdown h3 {
+    margin: 0 0 20px;
+    font-size: 15px;
+    color: #111827;
+}
+
+.evaluation-rating-row {
+    margin-bottom: 18px;
+}
+
+.evaluation-rating-row:last-child {
+    margin-bottom: 0;
+}
+
+.evaluation-rating-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #374151;
+}
+
+.evaluation-rating-top strong {
+    color: #ed6c00;
+    white-space: nowrap;
+}
+
+.evaluation-rating-progress {
+    display: block;
+    width: 100%;
+    height: 10px;
+    appearance: none;
+    -webkit-appearance: none;
+    border: none;
+    border-radius: 20px;
+    overflow: hidden;
+    background: #ffead8;
+}
+
+.evaluation-rating-progress::-webkit-progress-bar {
+    background: #ffead8;
+    border-radius: 20px;
+}
+
+.evaluation-rating-progress::-webkit-progress-value {
+    background: linear-gradient(
+        90deg,
+        #ff7100,
+        #ff9b45
+    );
+    border-radius: 20px;
+}
+
+.evaluation-rating-progress::-moz-progress-bar {
+    background: linear-gradient(
+        90deg,
+        #ff7100,
+        #ff9b45
+    );
+    border-radius: 20px;
+}
+
+/* ========================================
+   SUPERVISOR FEEDBACK
+======================================== */
+
+.evaluation-feedback-box {
+    padding: 22px;
+    background: #fff7ef;
+    border: 1px solid #ffdbba;
+    border-radius: 12px;
+    min-width: 0;
+}
+
+.evaluation-feedback-box h3 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0 0 16px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid #ffdbba;
+    font-size: 15px;
+    color: #111827;
+}
+
+.evaluation-feedback-box h3 svg {
+    color: #ff7100;
+    flex-shrink: 0;
+}
+
+.evaluation-feedback-text {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #4b5563;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   EMPTY AND WAITING STATES
+======================================== */
+
+.evaluation-page .empty-state {
+    padding: 45px 25px;
+    background: #ffffff;
+    border: 1px solid #ffdbba;
+    border-top: 4px solid #ff9b45;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.evaluation-page .empty-state h2 {
+    margin: 0 0 14px;
+    font-size: 21px;
+    color: #111827;
+}
+
+.evaluation-page .empty-state p {
+    margin: 8px auto;
+    max-width: 600px;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.evaluation-empty-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+}
+
+.evaluation-pending-label {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 8px 18px;
+    background: #ffe9d5;
+    color: #b95000;
+    border-radius: 20px;
+    font-size: 13px;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .evaluation-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .evaluation-summary-card {
+        padding: 16px;
+    }
+
+    .evaluation-summary-text h2 {
+        font-size: 25px;
+    }
+
+    .evaluation-record-body {
+        gap: 18px;
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .evaluation-page {
+        padding: 14px;
+        gap: 16px;
+    }
+
+    .evaluation-banner {
+        padding: 20px;
+    }
+
+    .evaluation-banner-text {
+        max-width: 100%;
+    }
+
+    .evaluation-banner-text h1 {
+        font-size: 22px;
+    }
+
+    .evaluation-banner-decoration {
+        display: none;
+    }
+
+    .evaluation-info-grid,
+    .evaluation-summary-grid,
+    .evaluation-record-body {
+        grid-template-columns: 1fr;
+    }
+
+    .evaluation-record-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .evaluation-info-card,
+    .evaluation-summary-section,
+    .evaluation-records-section,
+    .evaluation-record-card {
+        padding: 18px;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .evaluation-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .evaluation-banner-icon {
+        width: 55px;
+        height: 55px;
+    }
+
+    .evaluation-banner-text h1 {
+        font-size: 20px;
+    }
+
+    .evaluation-section-heading {
+        font-size: 16px;
+    }
+
+}
+
+/* ========================================
+   VIEW FEEDBACK BUTTON
+======================================== */
+
+.evaluation-action-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-top: 16px;
+}
+
+.view-feedback-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 18px;
+    background: #ff7100;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.view-feedback-btn:hover {
+    background: #e66500;
+}
+
+.view-feedback-btn:focus-visible {
+    outline: 3px solid #ffbf8a;
+    outline-offset: 3px;
+}
+
+.view-feedback-btn svg {
+    transition: transform 0.25s ease;
+}
+
+.view-feedback-btn[aria-expanded="true"] svg {
+    transform: rotate(180deg);
+}
+
+/* Hide feedback by default */
+
+.evaluation-record-body[hidden] {
+    display: none !important;
+}
+
+/* Expanded feedback panel */
+
+.evaluation-record-body:not([hidden]) {
+    margin-top: 20px;
+    padding-top: 24px;
+    border-top: 1px solid #ffe4ce;
+}
+
+/* =========================================
+   EVALUATIONS - DARK MODE
+========================================= */
+
+/* MOTIVATIONAL BANNER */
+
+body.dark-mode .evaluation-banner {
+    background: linear-gradient(120deg, #20242d, #35271e);
+    border-color: #59402c;
+}
+
+body.dark-mode .evaluation-banner::before {
+    background: #49301e;
+}
+
+body.dark-mode .evaluation-banner::after {
+    background: #60391d;
+}
+
+body.dark-mode .evaluation-banner-text h1 {
+    color: #f3f4f6;
+}
+
+body.dark-mode .evaluation-banner-text p {
+    color: #aeb9c8;
+}
+
+body.dark-mode .evaluation-banner-decoration {
+    color: #ff9b45;
+}
+
+/* ICON BACKGROUNDS */
+
+body.dark-mode .evaluation-banner-icon,
+body.dark-mode .evaluation-heading-icon,
+body.dark-mode .evaluation-info-icon,
+body.dark-mode .evaluation-summary-icon {
+    background: #3d2d22;
+    color: #ff7100;
+}
+
+/* MAIN SECTION CONTAINERS */
+
+body.dark-mode .evaluation-info-card,
+body.dark-mode .evaluation-summary-section,
+body.dark-mode .evaluation-records-section {
+    background: #20242d;
+    border-color: #353b46;
+    box-shadow: none;
+}
+
+body.dark-mode .evaluation-section-heading {
+    color: #f3f4f6;
+}
+
+/* STUDENT INFORMATION */
+
+body.dark-mode .evaluation-info-item {
+    background: #292e38;
+    border-color: #353b46;
+}
+
+body.dark-mode .evaluation-info-item p {
+    color: #aeb9c8;
+}
+
+body.dark-mode .evaluation-info-item strong {
+    color: #f3f4f6;
+}
+
+/* EVALUATION SUMMARY CARDS */
+
+body.dark-mode .evaluation-summary-card {
+    background: #292e38;
+    border-color: #353b46;
+    border-bottom-color: #ff7100;
+}
+
+body.dark-mode .evaluation-summary-card:hover {
+    box-shadow: 0 6px 16px rgba(255, 113, 0, 0.12);
+}
+
+body.dark-mode .evaluation-summary-text p,
+body.dark-mode .evaluation-summary-text small {
+    color: #aeb9c8;
+}
+
+body.dark-mode .evaluation-summary-text h2 {
+    color: #ff9b45;
+}
+
+/* PERFORMANCE EVALUATION RECORDS */
+
+body.dark-mode .evaluation-record-card {
+    background: #292e38;
+    border-color: #353b46;
+    border-left-color: #ff7100;
+}
+
+body.dark-mode .evaluation-record-header {
+    border-bottom-color: #353b46;
+}
+
+body.dark-mode .evaluation-record-info h3 {
+    color: #f3f4f6;
+}
+
+body.dark-mode .evaluation-record-info p {
+    color: #aeb9c8;
+}
+
+body.dark-mode .evaluation-record-info strong {
+    color: #e2e8f0;
+}
+
+/* OVERALL RATING */
+
+body.dark-mode .evaluation-overall {
+    background: #20242d;
+    border-color: #59402c;
+}
+
+body.dark-mode .evaluation-overall small {
+    color: #aeb9c8;
+}
+
+body.dark-mode .evaluation-overall-score {
+    color: #ff9b45;
+}
+
+body.dark-mode .evaluation-rating-label {
+    background: #3d2d22;
+    color: #ff9b45;
+}
+
+/* EXPANDED FEEDBACK PANEL */
+
+body.dark-mode .evaluation-record-body:not([hidden]) {
+    border-top-color: #353b46;
+}
+
+/* PERFORMANCE BREAKDOWN */
+
+body.dark-mode .evaluation-breakdown h3 {
+    color: #f3f4f6;
+}
+
+body.dark-mode .evaluation-rating-top {
+    color: #e2e8f0;
+}
+
+body.dark-mode .evaluation-rating-top strong {
+    color: #ff9b45;
+}
+
+/* RATING PROGRESS BARS */
+
+body.dark-mode .evaluation-rating-progress {
+    background: #353b46;
+}
+
+body.dark-mode .evaluation-rating-progress::-webkit-progress-bar {
+    background: #353b46;
+}
+
+body.dark-mode .evaluation-rating-progress::-webkit-progress-value {
+    background: linear-gradient(90deg, #ff7100, #ff9b45);
+}
+
+body.dark-mode .evaluation-rating-progress::-moz-progress-bar {
+    background: linear-gradient(90deg, #ff7100, #ff9b45);
+}
+
+/* SUPERVISOR FEEDBACK */
+
+body.dark-mode .evaluation-feedback-box {
+    background: #20242d;
+    border-color: #353b46;
+}
+
+body.dark-mode .evaluation-feedback-box h3 {
+    color: #f3f4f6;
+    border-bottom-color: #353b46;
+}
+
+body.dark-mode .evaluation-feedback-box h3 svg {
+    color: #ff7100;
+}
+
+body.dark-mode .evaluation-feedback-text {
+    color: #e2e8f0;
+}
+
+/* EMPTY AND WAITING STATES */
+
+body.dark-mode .evaluation-page .empty-state {
+    background: #20242d;
+    border-color: #353b46;
+    border-top-color: #ff7100;
+    box-shadow: none;
+}
+
+body.dark-mode .evaluation-page .empty-state h2 {
+    color: #f3f4f6;
+}
+
+body.dark-mode .evaluation-page .empty-state p {
+    color: #aeb9c8;
+}
+
+body.dark-mode .evaluation-pending-label {
+    background: #3d2d22;
+    color: #ff9b45;
+}
+
+body.dark-mode .evaluation-page .empty-state > strong {
+    color: #ff9b45 !important;
+}

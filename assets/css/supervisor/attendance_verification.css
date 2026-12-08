@@ -1,0 +1,774 @@
+/* ========================================
+   ATTENDANCE VERIFICATION - MAIN CONTENT
+======================================== */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    margin-left: 0;
+    padding: 25px 30px;
+    background: #f2f4f8;
+    color: #111827;
+    font-family: Arial, sans-serif;
+}
+
+.main *,
+.main *::before,
+.main *::after {
+    box-sizing: border-box;
+}
+
+.main [hidden] {
+    display: none !important;
+}
+
+/* ========================================
+   MOTIVATIONAL BANNER
+======================================== */
+
+.attendance-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 120px;
+    padding: 22px 30px;
+    margin-bottom: 24px;
+    border-radius: 16px;
+    background: linear-gradient(
+        110deg,
+        #ff7100,
+        #ff9b45
+    );
+    color: #ffffff;
+    overflow: hidden;
+}
+
+.attendance-banner::before,
+.attendance-banner::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.09);
+    pointer-events: none;
+}
+
+.attendance-banner::before {
+    width: 230px;
+    height: 230px;
+    right: -30px;
+    top: -100px;
+}
+
+.attendance-banner::after {
+    width: 180px;
+    height: 180px;
+    right: 100px;
+    bottom: -125px;
+}
+
+.attendance-banner-text {
+    position: relative;
+    z-index: 1;
+}
+
+.attendance-banner-text h2 {
+    margin: 0 0 10px;
+    font-size: 26px;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+.attendance-banner-text p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #ffffff;
+}
+
+.attendance-banner-icon {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    margin-left: 20px;
+}
+
+.attendance-banner-icon svg {
+    width: 80px;
+    height: 80px;
+    color: #ffffff;
+}
+
+/* ========================================
+   ATTENDANCE SUMMARY CARDS
+======================================== */
+
+.attendance-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.attendance-summary-card {
+    position: relative;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+    overflow: hidden;
+}
+
+.attendance-summary-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    background: #fff0e4;
+    color: #ff7100;
+}
+
+.attendance-summary-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.attendance-summary-card h3 {
+    margin: 0 0 8px;
+    font-size: 30px;
+    font-weight: 700;
+    color: #111827;
+}
+
+.attendance-summary-card p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.attendance-summary-line {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #ff7100;
+}
+
+/* ========================================
+   WHITE CONTENT CARDS
+======================================== */
+
+.main .card {
+    min-height: 0;
+    padding: 25px;
+    margin-bottom: 24px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+}
+
+.main .card h2 {
+    margin: 0 0 15px;
+    font-size: 20px;
+    font-weight: 700;
+    color: #ff7100;
+}
+
+.attendance-section-heading {
+    margin-bottom: 24px;
+}
+
+.main .attendance-section-heading h2 {
+    margin-bottom: 7px;
+}
+
+.attendance-section-heading p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+/* ========================================
+   QR SCANNER
+======================================== */
+
+.scanner-container {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.camera-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    min-height: 280px;
+    padding: 25px;
+    background: #f8fafc;
+    border: 2px dashed #d1d5db;
+    border-radius: 12px;
+    color: #94a3b8;
+}
+
+.camera-placeholder svg {
+    width: 75px;
+    height: 75px;
+}
+
+.camera-placeholder p {
+    margin: 0;
+    font-size: 14px;
+    color: #64748b;
+}
+
+#reader {
+    width: 100%;
+    max-width: 500px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+#reader video {
+    max-width: 100%;
+    border-radius: 10px;
+}
+
+.scanner-buttons {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.scanner-buttons svg {
+    width: 19px;
+    height: 19px;
+}
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.main button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: 1px solid #ff7100;
+    border-radius: 8px;
+    background: #ff7100;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.main button:hover {
+    background: #e96300;
+    border-color: #e96300;
+}
+
+.main #stopBtn {
+    background: #ffffff;
+    color: #ff7100;
+}
+
+.main #stopBtn:hover:not(:disabled) {
+    background: #fff0e4;
+}
+
+.main button:disabled,
+.main #stopBtn:disabled {
+    background: #e5e7eb;
+    border-color: #e5e7eb;
+    color: #9ca3af;
+    cursor: not-allowed;
+}
+
+.main button:focus-visible {
+    outline: 2px solid #ff7100;
+    outline-offset: 3px;
+}
+
+/* ========================================
+   RECORD STUDENT ATTENDANCE
+======================================== */
+
+#attendanceForm {
+    display: none;
+}
+
+.student-info {
+    padding: 16px;
+    margin-bottom: 18px;
+    background: #fff7ed;
+    border: 1px solid #ffdab9;
+    border-radius: 10px;
+    color: #c45a00;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.7;
+}
+
+.automatic-info {
+    padding: 18px;
+    margin-bottom: 20px;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.automatic-info p {
+    margin: 0 0 12px;
+    font-size: 14px;
+    color: #475569;
+}
+
+.automatic-info p:last-child {
+    margin-bottom: 0;
+}
+
+#attendanceAction {
+    color: #ff7100;
+    font-weight: 700;
+}
+
+#recordForm {
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* ========================================
+   SCAN RESULT MESSAGE
+======================================== */
+
+#scanResult {
+    display: none;
+    padding: 14px 18px;
+    margin-top: 20px;
+    background: #fff7ed;
+    border: 1px solid #ffdab9;
+    border-radius: 9px;
+    color: #c45a00;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ========================================
+   SEARCH AND DATE FILTER
+======================================== */
+
+.attendance-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.attendance-search {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+}
+
+.attendance-search svg {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    width: 19px;
+    height: 19px;
+    transform: translateY(-50%);
+    color: #94a3b8;
+    pointer-events: none;
+}
+
+.attendance-date-filter {
+    width: 190px;
+}
+
+.main .attendance-filters input {
+    width: 100%;
+    height: 43px;
+    padding: 10px 14px;
+    border: 1px solid #dce1e7;
+    border-radius: 9px;
+    background: #ffffff;
+    color: #111827;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.main .attendance-search input {
+    padding-left: 42px;
+}
+
+.main .attendance-filters input:focus {
+    border-color: #ff7100;
+    box-shadow: 0 0 0 3px rgba(255, 113, 0, 0.1);
+}
+
+.main .attendance-filters input::placeholder {
+    color: #9ca3af;
+}
+
+/* ========================================
+   ATTENDANCE RECORDS TABLE
+======================================== */
+
+.main .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+.attendance-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.attendance-table th {
+    padding: 15px 14px;
+    background: #fff0e4;
+    color: #c45a00;
+    font-weight: 600;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.attendance-table td {
+    padding: 17px 14px;
+    border-bottom: 1px solid #edf0f3;
+    color: #374151;
+    vertical-align: middle;
+}
+
+.attendance-table tbody tr:hover {
+    background: #fffaf5;
+}
+
+.attendance-table td:first-child {
+    font-weight: 600;
+}
+
+.attendance-table td[colspan] {
+    padding: 30px 15px;
+    text-align: center;
+    color: #64748b;
+    font-weight: 400;
+}
+
+/* ========================================
+   ATTENDANCE STATUS
+======================================== */
+
+.attendance-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+.attendance-status::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.attendance-status.status-pending {
+    background: #fff0e4;
+    color: #c45a00;
+}
+
+.attendance-status.status-verified {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.attendance-status.status-rejected {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 1000px) {
+
+    .main {
+        padding: 20px;
+    }
+
+    .attendance-summary-grid {
+        gap: 12px;
+    }
+
+    .main .card {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 750px) {
+
+    .main {
+        padding: 15px;
+    }
+
+    .attendance-banner {
+        padding: 20px;
+    }
+
+    .attendance-banner-text h2 {
+        font-size: 22px;
+    }
+
+    .attendance-banner-icon svg {
+        width: 55px;
+        height: 55px;
+    }
+
+    .attendance-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .attendance-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .attendance-search,
+    .attendance-date-filter {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .main .card {
+        padding: 18px;
+    }
+
+    .camera-placeholder {
+        min-height: 220px;
+    }
+}
+
+/* ========================================
+   ATTENDANCE VERIFICATION - DARK MODE
+======================================== */
+
+/* MAIN CONTENT */
+
+body.dark-mode .main {
+    background: #151820;
+    color: #f3f4f6;
+}
+
+/* ATTENDANCE SUMMARY CARDS */
+
+body.dark-mode .attendance-summary-card {
+    background: #20242d;
+    border-color: #353b46;
+    box-shadow: none;
+}
+
+body.dark-mode .attendance-summary-card h3 {
+    color: #f3f4f6;
+}
+
+body.dark-mode .attendance-summary-card p {
+    color: #94a3b8;
+}
+
+body.dark-mode .attendance-summary-icon {
+    background: #3d2d22;
+    color: #ff9b45;
+}
+
+/* CONTENT CARDS */
+
+body.dark-mode .main .card {
+    background: #20242d;
+    border-color: #353b46;
+    box-shadow: none;
+}
+
+body.dark-mode .main .card h2 {
+    color: #ff9b45;
+}
+
+body.dark-mode .attendance-section-heading p {
+    color: #94a3b8;
+}
+
+/* QR SCANNER */
+
+body.dark-mode .camera-placeholder {
+    background: #1a2230;
+    border-color: #414b5b;
+    color: #94a3b8;
+}
+
+body.dark-mode .camera-placeholder p {
+    color: #94a3b8;
+}
+
+body.dark-mode #reader {
+    background: #1a2230;
+    border-color: #414b5b;
+    color: #cbd5e1;
+}
+
+/* STOP SCANNER BUTTON */
+
+body.dark-mode .main #stopBtn {
+    background: #3d2d22;
+    border-color: #ff7100;
+    color: #ff9b45;
+}
+
+body.dark-mode .main #stopBtn:hover:not(:disabled) {
+    background: #ff7100;
+    color: #ffffff;
+}
+
+/* DISABLED BUTTONS */
+
+body.dark-mode .main button:disabled,
+body.dark-mode .main #stopBtn:disabled {
+    background: #353b46;
+    border-color: #414b5b;
+    color: #94a3b8;
+    cursor: not-allowed;
+}
+
+/* RECORD STUDENT ATTENDANCE */
+
+body.dark-mode .student-info {
+    background: #3d2d22;
+    border-color: #654329;
+    color: #ff9b45;
+}
+
+body.dark-mode .automatic-info {
+    background: #1a2230;
+    border-color: #414b5b;
+}
+
+body.dark-mode .automatic-info p {
+    color: #cbd5e1;
+}
+
+body.dark-mode #attendanceAction {
+    color: #ff9b45;
+}
+
+/* SCAN RESULT MESSAGE */
+
+body.dark-mode #scanResult {
+    background: #3d2d22;
+    border-color: #654329;
+    color: #ff9b45;
+}
+
+/* SEARCH AND DATE FILTER */
+
+body.dark-mode .main .attendance-filters input {
+    background: #1a2230;
+    border-color: #414b5b;
+    color: #f3f4f6;
+    color-scheme: dark;
+}
+
+body.dark-mode .main .attendance-filters input::placeholder {
+    color: #94a3b8;
+}
+
+body.dark-mode .main .attendance-filters input:focus {
+    border-color: #ff7100;
+    box-shadow: 0 0 0 3px rgba(255, 113, 0, 0.15);
+}
+
+body.dark-mode .attendance-search svg {
+    color: #94a3b8;
+}
+
+/* ATTENDANCE RECORDS TABLE */
+
+body.dark-mode .main .table-wrap {
+    background: #20242d;
+    border: 1px solid #353b46;
+}
+
+body.dark-mode .attendance-table th {
+    background: #3d2d22;
+    color: #ff9b45;
+}
+
+body.dark-mode .attendance-table td {
+    background: #20242d;
+    color: #cbd5e1;
+    border-bottom-color: #353b46;
+}
+
+body.dark-mode .attendance-table td:first-child {
+    color: #f3f4f6;
+}
+
+body.dark-mode .attendance-table tbody tr:hover td {
+    background: #292e38;
+}
+
+body.dark-mode .attendance-table td[colspan] {
+    color: #94a3b8;
+}
+
+/* ATTENDANCE STATUS */
+
+body.dark-mode .attendance-status {
+    background: #353b46;
+    color: #cbd5e1;
+}
+
+/* PENDING */
+
+body.dark-mode .attendance-status.status-pending {
+    background: #3d2d22;
+    color: #ff9b45;
+}
+
+/* VERIFIED */
+
+body.dark-mode .attendance-status.status-verified {
+    background: #19382b;
+    color: #4ade80;
+}
+
+/* REJECTED */
+
+body.dark-mode .attendance-status.status-rejected {
+    background: #432629;
+    color: #fca5a5;
+}

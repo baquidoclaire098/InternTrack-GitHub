@@ -1,0 +1,489 @@
+/* ASSIGNED INTERNS MAIN CONTENT */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    margin-left: 0;
+    padding: 25px 30px;
+    background: #f2f4f8;
+    color: #111827;
+}
+
+/* ==============================
+   MOTIVATIONAL BANNER
+============================== */
+
+.assigned-interns-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-height: 120px;
+    padding: 22px 30px;
+    margin-bottom: 22px;
+    background: linear-gradient(110deg, #ff7100, #ff9b45);
+    border-radius: 16px;
+    overflow: hidden;
+    color: white;
+}
+
+.assigned-interns-banner::before,
+.assigned-interns-banner::after {
+    content: "";
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.10);
+    pointer-events: none;
+}
+
+.assigned-interns-banner::before {
+    width: 260px;
+    height: 260px;
+    right: -65px;
+    top: -70px;
+}
+
+.assigned-interns-banner::after {
+    width: 180px;
+    height: 180px;
+    right: -25px;
+    top: -30px;
+}
+
+.intern-banner-text {
+    position: relative;
+    z-index: 1;
+}
+
+.intern-banner-text h2 {
+    margin: 0 0 8px;
+    font-size: 27px;
+    font-weight: 800;
+    color: white;
+}
+
+.intern-banner-text p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: white;
+}
+
+.intern-banner-icon {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 80px;
+    height: 80px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+}
+
+.intern-banner-icon svg {
+    width: 48px;
+    height: 48px;
+    color: white;
+}
+
+/* ==============================
+   INTERN LIST CARD
+============================== */
+
+.main .card {
+    min-height: 0;
+    background: #ffffff;
+    padding: 25px;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+    margin-bottom: 20px;
+}
+
+.main .card h2 {
+    margin: 0 0 20px;
+    font-size: 21px;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* ==============================
+   SEARCH BAR
+============================== */
+
+.intern-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 320px;
+    max-width: 100%;
+    padding: 11px 14px;
+    margin-bottom: 22px;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 9px;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+.intern-search svg {
+    width: 19px;
+    height: 19px;
+    flex-shrink: 0;
+    color: #ff7100;
+}
+
+#searchInput {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 13px;
+    color: #111827;
+}
+
+#searchInput::placeholder {
+    color: #94a3b8;
+}
+
+.intern-search:focus-within {
+    border-color: #ff7100;
+    box-shadow: 0 0 0 3px rgba(255, 113, 0, 0.10);
+}
+
+/* ==============================
+   INTERN TABLE
+============================== */
+
+.intern-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #ffe4cf;
+    border-radius: 10px;
+}
+
+#internTable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+#internTable th,
+#internTable td {
+    padding: 16px 14px;
+    border: none;
+    text-align: left;
+    vertical-align: middle;
+}
+
+#internTable th {
+    background: #fff0e4;
+    color: #b45309;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#internTable td {
+    background: #ffffff;
+    color: #374151;
+    border-bottom: 1px solid #eef0f3;
+}
+
+#internTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+#internTable tbody tr:hover td {
+    background: #fff8f2;
+}
+
+/* Full name */
+
+#internTable td:nth-child(2) {
+    font-weight: 600;
+    color: #111827;
+}
+
+/* Empty table message */
+
+#internTable td[colspan] {
+    padding: 30px;
+    text-align: center;
+    color: #64748b;
+}
+
+/* ==============================
+   STATUS INDICATORS
+============================== */
+
+.intern-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: #f1f5f9;
+    color: #64748b;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: capitalize;
+    white-space: nowrap;
+}
+
+.intern-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+/* Active and Completed */
+
+.intern-status.status-active,
+.intern-status.status-completed {
+    background: #e8f7ed;
+    color: #15803d;
+}
+
+/* Pending */
+
+.intern-status.status-pending {
+    background: #fff0df;
+    color: #c65d00;
+}
+
+/* Inactive and Cancelled */
+
+.intern-status.status-inactive,
+.intern-status.status-cancelled,
+.intern-status.status-terminated {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* ==============================
+   VIEW PROFILE BUTTON
+============================== */
+
+#internTable .view-intern-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 12px;
+    background: #ffffff;
+    border: 1px solid #ff7100;
+    border-radius: 7px;
+    color: #ff7100;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.2s ease,
+                color 0.2s ease;
+}
+
+.view-intern-btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+#internTable .view-intern-btn:hover {
+    background: #ff7100;
+    color: #ffffff;
+}
+
+/* ==============================
+   RESPONSIVE DESIGN
+============================== */
+
+@media (max-width: 1200px) {
+    #internTable th,
+    #internTable td {
+        padding: 13px 10px;
+    }
+}
+
+@media (max-width: 1050px) {
+    #internTable {
+        min-width: 780px;
+    }
+}
+
+@media (max-width: 750px) {
+    .main {
+        padding: 15px;
+    }
+
+    .assigned-interns-banner {
+        padding: 20px;
+    }
+
+    .intern-banner-text h2 {
+        font-size: 22px;
+    }
+
+    .intern-banner-text p {
+        font-size: 12px;
+    }
+
+    .intern-banner-icon {
+        width: 60px;
+        height: 60px;
+    }
+
+    .intern-banner-icon svg {
+        width: 35px;
+        height: 35px;
+    }
+
+    .main .card {
+        padding: 15px;
+    }
+
+    .intern-search {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .intern-banner-icon {
+        display: none;
+    }
+}
+
+/* =========================================
+   ASSIGNED INTERNS - DARK MODE
+========================================= */
+
+/* MAIN CONTENT */
+
+body.dark-mode .main {
+    background: #151820;
+    color: #f3f4f6;
+}
+
+/* INTERN LIST CARD */
+
+body.dark-mode .main .card {
+    background: #20242d;
+    border-color: #353b46;
+    box-shadow: none;
+}
+
+body.dark-mode .main .card h2 {
+    color: #f3f4f6;
+}
+
+/* SEARCH BAR */
+
+body.dark-mode .intern-search {
+    background: #1a2230;
+    border-color: #414b5b;
+}
+
+body.dark-mode #searchInput {
+    background: transparent;
+    color: #f3f4f6;
+}
+
+body.dark-mode #searchInput::placeholder {
+    color: #94a3b8;
+}
+
+body.dark-mode .intern-search:focus-within {
+    border-color: #ff7100;
+    box-shadow: 0 0 0 3px rgba(255, 113, 0, 0.15);
+}
+
+/* INTERN TABLE */
+
+body.dark-mode .intern-table-wrap {
+    background: #20242d;
+    border-color: #353b46;
+}
+
+body.dark-mode #internTable {
+    background: #20242d;
+}
+
+body.dark-mode #internTable th {
+    background: #3d2d22;
+    color: #ff9b45;
+}
+
+body.dark-mode #internTable td {
+    background: #20242d;
+    color: #cbd5e1;
+    border-bottom-color: #353b46;
+}
+
+body.dark-mode #internTable tbody tr:hover td {
+    background: #292e38;
+}
+
+/* FULL NAME */
+
+body.dark-mode #internTable td:nth-child(2) {
+    color: #f3f4f6;
+}
+
+/* EMPTY TABLE MESSAGE */
+
+body.dark-mode #internTable td[colspan] {
+    color: #94a3b8;
+}
+
+/* DEFAULT STATUS */
+
+body.dark-mode .intern-status {
+    background: #353b46;
+    color: #cbd5e1;
+}
+
+/* ACTIVE AND COMPLETED */
+
+body.dark-mode .intern-status.status-active,
+body.dark-mode .intern-status.status-completed {
+    background: #19382b;
+    color: #4ade80;
+}
+
+/* PENDING */
+
+body.dark-mode .intern-status.status-pending {
+    background: #3d2d22;
+    color: #ff9b45;
+}
+
+/* INACTIVE, CANCELLED AND TERMINATED */
+
+body.dark-mode .intern-status.status-inactive,
+body.dark-mode .intern-status.status-cancelled,
+body.dark-mode .intern-status.status-terminated {
+    background: #432629;
+    color: #fca5a5;
+}
+
+/* VIEW PROFILE BUTTON */
+
+body.dark-mode #internTable .view-intern-btn {
+    background: #3d2d22;
+    border-color: #ff7100;
+    color: #ff9b45;
+}
+
+body.dark-mode #internTable .view-intern-btn:hover {
+    background: #ff7100;
+    color: #ffffff;
+}

@@ -1,0 +1,747 @@
+/* ========================================
+   SUPERVISOR PROFILE PAGE
+======================================== */
+
+.supervisor-profile-page {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* ========================================
+   PROFILE BANNER
+======================================== */
+
+.supervisor-profile-banner {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 155px;
+    padding: 30px 35px;
+    background: linear-gradient(
+        120deg,
+        #ff7100,
+        #ff9b45
+    );
+    border-radius: 18px;
+    color: #ffffff;
+}
+
+.supervisor-profile-banner::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    right: -40px;
+    top: -140px;
+    border: 35px solid rgba(255, 255, 255, 0.10);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.supervisor-profile-banner::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    right: 100px;
+    bottom: -180px;
+    border: 30px solid rgba(255, 255, 255, 0.10);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.profile-banner-text {
+    position: relative;
+    z-index: 1;
+}
+
+.profile-banner-text h2 {
+    margin: 0 0 10px;
+    font-size: 28px;
+    font-weight: 800;
+    color: #ffffff;
+}
+
+.profile-banner-text p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #ffffff;
+}
+
+.profile-banner-icon {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 95px;
+    height: 95px;
+    flex-shrink: 0;
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 22px;
+}
+
+.profile-banner-icon svg {
+    width: 52px;
+    height: 52px;
+}
+
+/* ========================================
+   PROFILE IDENTITY CARD
+======================================== */
+
+.supervisor-identity-card {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 24px;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #e1e7ef;
+    border-radius: 18px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.supervisor-identity-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+    background: #fff0e4;
+    border: 4px solid #ffd5b3;
+    border-radius: 50%;
+    color: #ff7100;
+    font-size: 34px;
+    font-weight: 800;
+}
+
+.supervisor-identity-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.supervisor-identity-info h2 {
+    margin: 0 0 7px;
+    color: #111827;
+    font-size: 24px;
+    font-weight: 800;
+    overflow-wrap: anywhere;
+}
+
+.supervisor-identity-info p {
+    margin: 0 0 12px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.supervisor-role-label {
+    display: inline-flex;
+    padding: 7px 13px;
+    background: #fff0e4;
+    color: #ff7100;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* ========================================
+   EDIT PROFILE BUTTON
+======================================== */
+
+.supervisor-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 20px;
+    background: #ff7100;
+    border-radius: 9px;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.supervisor-edit-btn svg {
+    width: 17px;
+    height: 17px;
+}
+
+.supervisor-edit-btn:hover {
+    background: #e66500;
+}
+
+/* ========================================
+   INFORMATION CARDS
+======================================== */
+
+.supervisor-info-card {
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e1e7ef;
+    border-radius: 18px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+.supervisor-info-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.supervisor-info-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: #fff0e4;
+    color: #ff7100;
+    border-radius: 12px;
+}
+
+.supervisor-info-icon svg {
+    width: 25px;
+    height: 25px;
+}
+
+.supervisor-info-heading h2 {
+    margin: 0 0 5px;
+    color: #111827;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.supervisor-info-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* ========================================
+   INFORMATION FIELDS
+======================================== */
+
+.supervisor-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.supervisor-info-field {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    min-height: 85px;
+    padding: 18px 20px;
+    background: #fff7f0;
+    border: 1px solid #ffe4cf;
+    border-radius: 12px;
+}
+
+.supervisor-info-field > span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.supervisor-info-field strong {
+    color: #111827;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   ACCOUNT STATUS
+======================================== */
+
+.supervisor-account-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.supervisor-account-status .status-dot {
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.supervisor-info-field .status-active {
+    color: #16a34a;
+}
+
+.status-active .status-dot {
+    background: #16a34a;
+}
+
+.supervisor-info-field .status-inactive {
+    color: #dc2626;
+}
+
+.status-inactive .status-dot {
+    background: #dc2626;
+}
+
+/* ========================================
+   EDIT PROFILE FORM
+======================================== */
+
+.supervisor-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.supervisor-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.supervisor-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.supervisor-form-field label {
+    color: #374151;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.supervisor-form-field input {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    padding: 13px 15px;
+    background: #ffffff;
+    border: 1px solid #dce2ea;
+    border-radius: 9px;
+    color: #111827;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s ease;
+}
+
+.supervisor-form-field input:focus {
+    border-color: #ff7100;
+    box-shadow: 0 0 0 3px rgba(255, 113, 0, 0.12);
+}
+
+.supervisor-form-field input::placeholder {
+    color: #94a3b8;
+}
+
+/* ========================================
+   FORM NOTE
+======================================== */
+
+.supervisor-form-note {
+    padding: 15px 18px;
+    background: #fff5ed;
+    border: 1px solid #ffdabd;
+    border-left: 4px solid #ff7100;
+    border-radius: 9px;
+    color: #9a541e;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* ========================================
+   FORM ACTIONS
+======================================== */
+
+.supervisor-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.supervisor-cancel-btn,
+.supervisor-save-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.supervisor-cancel-btn {
+    background: #ffffff;
+    border: 1px solid #dce2ea;
+    color: #64748b;
+}
+
+.supervisor-cancel-btn:hover {
+    background: #f3f4f6;
+}
+
+.supervisor-save-btn {
+    background: #ff7100;
+    border: 1px solid #ff7100;
+    color: #ffffff;
+}
+
+.supervisor-save-btn:hover {
+    background: #e66500;
+}
+
+.supervisor-save-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   SUCCESS AND ERROR MESSAGES
+======================================== */
+
+.profile-alert {
+    padding: 16px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.profile-alert-success {
+    background: #ecfdf3;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+}
+
+.profile-alert-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+}
+
+/* ========================================
+   ACTIVE PROFILE DROPDOWN
+======================================== */
+
+.profile-dropdown a.active {
+    background: #fff0e4;
+    color: #ff7100;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+
+    .supervisor-profile-banner {
+        padding: 25px;
+    }
+
+    .profile-banner-text h2 {
+        font-size: 23px;
+    }
+
+    .profile-banner-icon {
+        width: 65px;
+        height: 65px;
+    }
+
+    .profile-banner-icon svg {
+        width: 36px;
+        height: 36px;
+    }
+
+    .supervisor-identity-card {
+        padding: 22px;
+        gap: 18px;
+    }
+
+    .supervisor-identity-avatar {
+        width: 80px;
+        height: 80px;
+        font-size: 27px;
+    }
+
+    .supervisor-identity-info h2 {
+        font-size: 20px;
+    }
+
+    .supervisor-info-card {
+        padding: 20px;
+    }
+
+    .supervisor-info-grid,
+    .supervisor-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .profile-banner-icon {
+        display: none;
+    }
+
+    .supervisor-identity-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .supervisor-edit-btn {
+        width: 100%;
+    }
+
+    .supervisor-form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+}
+
+/* ========================================
+   SUPERVISOR PROFILE - DARK MODE
+======================================== */
+
+/* PROFILE IDENTITY CARD */
+
+body.dark-mode .supervisor-identity-card {
+    background: #20242d;
+    border-color: #353b46;
+    box-shadow: none;
+}
+
+body.dark-mode .supervisor-identity-avatar {
+    background: #3d2d22;
+    border-color: #654329;
+    color: #ff9b45;
+}
+
+body.dark-mode .supervisor-identity-info h2 {
+    color: #f3f4f6;
+}
+
+body.dark-mode .supervisor-identity-info p {
+    color: #94a3b8;
+}
+
+body.dark-mode .supervisor-role-label {
+    background: #3d2d22;
+    color: #ff9b45;
+}
+
+/* INFORMATION CARDS */
+
+body.dark-mode .supervisor-info-card {
+    background: #20242d;
+    border-color: #353b46;
+    box-shadow: none;
+}
+
+body.dark-mode .supervisor-info-icon {
+    background: #3d2d22;
+    color: #ff9b45;
+}
+
+body.dark-mode .supervisor-info-heading h2 {
+    color: #f3f4f6;
+}
+
+body.dark-mode .supervisor-info-heading p {
+    color: #94a3b8;
+}
+
+/* INFORMATION FIELDS */
+
+body.dark-mode .supervisor-info-field {
+    background: #30251e;
+    border-color: #654329;
+}
+
+body.dark-mode .supervisor-info-field > span {
+    color: #94a3b8;
+}
+
+body.dark-mode .supervisor-info-field strong {
+    color: #f3f4f6;
+}
+
+/* ACCOUNT STATUS */
+
+body.dark-mode .supervisor-info-field .status-active {
+    color: #4ade80;
+}
+
+body.dark-mode .supervisor-info-field .status-inactive {
+    color: #f87171;
+}
+
+body.dark-mode .status-active .status-dot {
+    background: #4ade80;
+}
+
+body.dark-mode .status-inactive .status-dot {
+    background: #f87171;
+}
+
+/* EDIT PROFILE FORM */
+
+body.dark-mode .supervisor-form-field label {
+    color: #cbd5e1;
+}
+
+body.dark-mode .supervisor-form-field input {
+    background: #151820;
+    border-color: #353b46;
+    color: #f3f4f6;
+}
+
+body.dark-mode .supervisor-form-field input:focus {
+    border-color: #ff7100;
+    box-shadow: 0 0 0 3px rgba(255, 113, 0, 0.12);
+}
+
+body.dark-mode .supervisor-form-field input::placeholder {
+    color: #94a3b8;
+}
+
+/* FORM NOTE */
+
+body.dark-mode .supervisor-form-note {
+    background: #30251e;
+    border-color: #654329;
+    border-left-color: #ff7100;
+    color: #fdba74;
+}
+
+/* CANCEL BUTTON */
+
+body.dark-mode .supervisor-cancel-btn {
+    background: #151820;
+    border-color: #353b46;
+    color: #cbd5e1;
+}
+
+body.dark-mode .supervisor-cancel-btn:hover {
+    background: #353b46;
+    color: #ffffff;
+}
+
+/* SUCCESS MESSAGE */
+
+body.dark-mode .profile-alert-success {
+    background: #163326;
+    border-color: #245c3b;
+    color: #86efac;
+}
+
+/* ERROR MESSAGE */
+
+body.dark-mode .profile-alert-error {
+    background: #3b2025;
+    border-color: #71343c;
+    color: #fca5a5;
+}
+
+/* ACTIVE PROFILE DROPDOWN */
+
+body.dark-mode .profile-dropdown a.active {
+    background: #3d2d22;
+    color: #ff9b45;
+}
+
+/* ========================================
+   SUPERVISOR PROFILE PHOTO
+======================================== */
+
+.supervisor-identity-avatar {
+    overflow: hidden;
+}
+
+.supervisor-identity-avatar .profile-avatar-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* PROFILE PHOTO UPLOAD */
+
+.supervisor-photo-field input[type="file"] {
+    padding: 10px;
+    cursor: pointer;
+}
+
+.supervisor-photo-field input[type="file"]::file-selector-button {
+    padding: 10px 16px;
+    margin-right: 12px;
+    background: #ff7100;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.supervisor-photo-field input[type="file"]::file-selector-button:hover {
+    background: #e66500;
+}
+
+.profile-photo-hint {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* REMOVE PROFILE PHOTO */
+
+.supervisor-photo-field .profile-remove-photo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #dc2626;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.supervisor-photo-field .profile-remove-photo input {
+    width: 16px;
+    height: 16px;
+    padding: 0;
+    margin: 0;
+    accent-color: #ff7100;
+    cursor: pointer;
+}
+
+/* DARK MODE */
+
+body.dark-mode .profile-photo-hint {
+    color: #94a3b8;
+}
+
+body.dark-mode .supervisor-photo-field .profile-remove-photo {
+    color: #fca5a5;
+}

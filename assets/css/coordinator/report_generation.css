@@ -1,0 +1,968 @@
+/* REPORT GENERATION MAIN CONTENT */
+
+.main {
+    flex: 1;
+    min-width: 0;
+    margin-left: 0;
+    padding: 28px;
+    font-family: inherit;
+    background: var(--page-bg);
+    color: var(--text);
+}
+
+/* REPORT BANNER */
+
+.main .report-banner {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 155px;
+    padding: 30px 35px;
+    margin-bottom: 24px;
+    background: linear-gradient(110deg, #ff7100, #ff9b45);
+    border-radius: 16px;
+    color: white;
+    overflow: hidden;
+}
+
+.main .report-banner::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    right: -45px;
+    top: -110px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.main .report-banner::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    right: 100px;
+    bottom: -130px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.10);
+}
+
+.main .report-banner-content {
+    position: relative;
+    z-index: 1;
+}
+
+.main .report-banner h1 {
+    margin: 0 0 10px;
+    font-size: 28px;
+    font-weight: 700;
+    color: white;
+}
+
+.main .report-banner p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.95);
+}
+
+.main .report-banner-icon {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-left: 25px;
+    color: white;
+}
+
+/* CONTENT CARDS */
+
+.main .card {
+    min-width: 0;
+    min-height: 0;
+    padding: 25px;
+    margin-bottom: 24px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: none;
+}
+
+/* REPORT SECTION HEADER */
+
+.main .report-section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+}
+
+.main .report-section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: #fff0e2;
+    color: #ff7100;
+    border-radius: 12px;
+}
+
+.main .report-section-text h2 {
+    margin: 0 0 5px;
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.main .report-section-text p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* REPORT FILTER FORM */
+
+.main .filter-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 14px;
+}
+
+.main .form-group {
+    flex: 1;
+    min-width: 220px;
+}
+
+.main .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.main .form-group input,
+.main .form-group select {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 14px;
+    background: var(--white);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    box-sizing: border-box;
+}
+
+.main .form-group select {
+    cursor: pointer;
+}
+
+.main .form-group input:focus,
+.main .form-group select:focus {
+    outline: none;
+    border-color: #ff7100;
+    box-shadow: 0 0 0 3px rgba(255, 113, 0, 0.12);
+}
+
+/* SEARCH INPUT */
+
+.main .search-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.main .search-wrapper svg {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+}
+
+.main .search-wrapper input {
+    padding-left: 42px;
+}
+
+.main .search-wrapper input::placeholder {
+    color: var(--muted);
+}
+
+/* BUTTONS */
+
+.main .btn,
+.main .btn-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 18px;
+    background: #ff7100;
+    color: white;
+    border: 1px solid #ff7100;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.main .btn svg,
+.main .btn-link svg {
+    flex-shrink: 0;
+}
+
+.main .btn:hover,
+.main .btn-link:hover {
+    background: #e96500;
+    border-color: #e96500;
+}
+
+/* OUTLINED BUTTONS */
+
+.main .reset-link,
+.main .download-btn {
+    background: transparent;
+    color: #ff7100;
+    border: 1px solid #ff7100;
+}
+
+.main .reset-link:hover,
+.main .download-btn:hover {
+    background: #fff0e2;
+    color: #e96500;
+    border-color: #e96500;
+}
+
+.main .btn:focus-visible,
+.main .btn-link:focus-visible {
+    outline: 2px solid #ff7100;
+    outline-offset: 3px;
+}
+
+/* DISABLED BUTTONS */
+
+.main .btn:disabled,
+.main .btn-link.disabled {
+    background: #e2e8f0;
+    color: #94a3b8;
+    border-color: #e2e8f0;
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* GENERATED REPORT CARD */
+
+.main .generated-report-card {
+    padding: 30px;
+}
+
+/* REPORT HEADING */
+
+.main .report-heading {
+    text-align: center;
+    padding: 12px 15px 25px;
+    margin-bottom: 22px;
+    border-bottom: 2px solid #ff7100;
+}
+
+.main .report-heading .university-name {
+    margin: 0 0 10px;
+    color: var(--text);
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.main .report-heading h2 {
+    margin: 0 0 10px;
+    color: var(--text);
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.main .report-heading .system-name {
+    margin: 0 0 8px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.main .report-heading .generated-date {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* REPORT EXPORT ACTIONS */
+
+.main .report-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+/* RECORD COUNT */
+
+.main .record-count {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* REPORT TABLE */
+
+.main .table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.main table {
+    width: 100%;
+    min-width: 1000px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.main th,
+.main td {
+    padding: 14px 12px;
+    border: none;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+}
+
+.main th {
+    background: #fff0e2;
+    color: #9a4600;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.main td {
+    color: var(--text);
+    line-height: 1.5;
+}
+
+.main tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.main tbody tr:hover {
+    background: #fff8f2;
+    transition: background 0.2s;
+}
+
+/* STUDENT NAME */
+
+.main .student-name {
+    font-weight: 600;
+    min-width: 120px;
+}
+
+/* STATUS BADGES */
+
+.main .status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 6px 11px;
+    background: #f1f5f9;
+    color: #64748b;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.main .status-dot {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+    background: currentColor;
+    border-radius: 50%;
+}
+
+/* GREEN STATUS */
+
+.main .status-active,
+.main .status-verified,
+.main .status-approved {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* ORANGE STATUS */
+
+.main .status-transferred,
+.main .status-revision-required {
+    background: #ffedd5;
+    color: #c2410c;
+}
+
+/* BLUE STATUS */
+
+.main .status-completed {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+/* YELLOW STATUS */
+
+.main .status-pending {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+/* RED STATUS */
+
+.main .status-rejected,
+.main .status-cancelled {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* GRAY STATUS */
+
+.main .status-not-submitted,
+.main .status-inactive {
+    background: #f1f5f9;
+    color: #64748b;
+}
+
+/* EMPTY REPORT STATE */
+
+.main .empty-cell {
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.main .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 110px;
+    color: var(--muted);
+}
+
+.main .empty-state svg {
+    color: #94a3b8;
+}
+
+.main .empty-state p {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* ERROR MESSAGE */
+
+.main .error {
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* DARK MODE */
+
+body.dark-mode .main {
+    background: var(--page-bg);
+    color: var(--text);
+}
+
+body.dark-mode .main .card {
+    background: var(--white);
+    border-color: var(--border);
+}
+
+body.dark-mode .main .report-section-icon {
+    background: #4b301e;
+    color: #ff9b45;
+}
+
+body.dark-mode .main .form-group input,
+body.dark-mode .main .form-group select {
+    background: var(--page-bg);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+body.dark-mode .main .reset-link,
+body.dark-mode .main .download-btn {
+    color: #ff9b45;
+    border-color: #ff9b45;
+}
+
+body.dark-mode .main .reset-link:hover,
+body.dark-mode .main .download-btn:hover {
+    background: #4b301e;
+}
+
+body.dark-mode .main .btn:disabled,
+body.dark-mode .main .btn-link.disabled {
+    background: #374151;
+    color: #94a3b8;
+    border-color: #374151;
+}
+
+body.dark-mode .main th {
+    background: #3b2b20;
+    color: #ffb777;
+}
+
+body.dark-mode .main tbody tr:hover {
+    background: #302820;
+}
+
+body.dark-mode .main .status {
+    background: #374151;
+    color: #cbd5e1;
+}
+
+body.dark-mode .main .status-active,
+body.dark-mode .main .status-verified,
+body.dark-mode .main .status-approved {
+    background: #173c2b;
+    color: #86efac;
+}
+
+body.dark-mode .main .status-transferred,
+body.dark-mode .main .status-revision-required {
+    background: #4b301e;
+    color: #fdba74;
+}
+
+body.dark-mode .main .status-completed {
+    background: #1e3a5f;
+    color: #93c5fd;
+}
+
+body.dark-mode .main .status-pending {
+    background: #49391b;
+    color: #fcd34d;
+}
+
+body.dark-mode .main .status-rejected,
+body.dark-mode .main .status-cancelled {
+    background: #452525;
+    color: #fca5a5;
+}
+
+body.dark-mode .main .error {
+    background: #452525;
+    color: #fca5a5;
+    border-color: #713535;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1200px) {
+
+    .main .form-group {
+        flex-basis: calc(50% - 14px);
+    }
+
+}
+
+@media (max-width: 850px) {
+
+    .main {
+        padding: 18px;
+    }
+
+    .main .report-banner {
+        padding: 24px;
+    }
+
+    .main .report-banner h1 {
+        font-size: 24px;
+    }
+
+    .main .report-banner-icon svg {
+        width: 75px;
+        height: 75px;
+    }
+
+    .main .card,
+    .main .generated-report-card {
+        padding: 20px;
+    }
+
+    .main .form-group {
+        flex-basis: 100%;
+    }
+
+    .main .report-heading h2 {
+        font-size: 22px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .main {
+        padding: 14px;
+    }
+
+    .main .report-banner {
+        padding: 22px;
+    }
+
+    .main .report-banner h1 {
+        font-size: 22px;
+    }
+
+    .main .report-banner-icon {
+        display: none;
+    }
+
+    .main .card,
+    .main .generated-report-card {
+        padding: 16px;
+    }
+
+    .main .form-group {
+        min-width: 0;
+    }
+
+    .main .report-section-text h2 {
+        font-size: 16px;
+    }
+
+    .main .report-heading .university-name {
+        font-size: 15px;
+    }
+
+    .main .report-heading h2 {
+        font-size: 20px;
+    }
+
+    .main .report-heading .system-name {
+        font-size: 12px;
+    }
+
+    .main .filter-form .btn,
+    .main .filter-form .btn-link,
+    .main .report-actions .btn,
+    .main .report-actions .btn-link {
+        width: 100%;
+    }
+
+}
+
+/* PRINT / SAVE AS PDF */
+
+@media print {
+
+    @page {
+        size: landscape;
+        margin: 12mm;
+    }
+
+    html,
+    body,
+    body.dark-mode {
+        background: white !important;
+        color: black !important;
+    }
+
+    /* HIDE DASHBOARD ELEMENTS */
+
+    .sidebar,
+    .topbar,
+    .main .report-banner,
+    .main .page-header,
+    .main .filter-card,
+    .main .report-actions,
+    .main .error {
+        display: none !important;
+    }
+
+    /* RESET DASHBOARD LAYOUT */
+
+    .dashboard-layout,
+    .main-content {
+        display: block !important;
+        width: 100% !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: white !important;
+    }
+
+    .main,
+    body.dark-mode .main {
+        display: block !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: white !important;
+        color: black !important;
+    }
+
+    /* PRINT REPORT CARD */
+
+    .main .generated-report-card,
+    body.dark-mode .main .generated-report-card {
+        background: white !important;
+        color: black !important;
+        border: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+    }
+
+    /* PRINT REPORT HEADING */
+
+    .main .report-heading {
+        padding: 0 0 15px;
+        margin-bottom: 15px;
+        border-bottom: 1px solid black;
+        break-inside: avoid;
+    }
+
+    .main .report-heading .university-name {
+        color: black !important;
+        font-size: 16px;
+    }
+
+    .main .report-heading h2 {
+        color: black !important;
+        font-size: 20px;
+    }
+
+    .main .report-heading p,
+    .main .record-count {
+        color: black !important;
+        font-size: 11px;
+    }
+
+    /* PRINT TABLE */
+
+    .main .table-wrap {
+        width: 100% !important;
+        overflow: visible !important;
+        border: none !important;
+        border-radius: 0 !important;
+    }
+
+    .main table {
+        width: 100% !important;
+        min-width: 0 !important;
+        border-collapse: collapse;
+        font-size: 10px;
+    }
+
+    .main th,
+    .main td {
+        padding: 6px;
+        border: 1px solid #999 !important;
+        color: black !important;
+        overflow-wrap: anywhere;
+        white-space: normal;
+    }
+
+    .main th {
+        background: #eeeeee !important;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+    .main td {
+        background: white !important;
+    }
+
+    .main .student-name {
+        min-width: 0;
+    }
+
+    /* REMOVE STATUS COLORS FOR PRINTING */
+
+    .main .status,
+    body.dark-mode .main .status {
+        display: inline !important;
+        padding: 0 !important;
+        background: transparent !important;
+        color: black !important;
+        border: none !important;
+        border-radius: 0 !important;
+        font-size: 10px;
+        white-space: normal;
+    }
+
+    .main .status-dot {
+        display: none !important;
+    }
+
+    .main .empty-state svg {
+        display: none !important;
+    }
+
+    .main .empty-state {
+        color: black !important;
+        min-height: 0;
+    }
+
+    /* MULTIPLE PRINTED PAGES */
+
+    .main thead {
+        display: table-header-group;
+    }
+
+    .main tr {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
+
+}
+
+/* SAVE AS PDF LAYOUT */
+
+@media print {
+
+    @page {
+        size: A4 landscape;
+        margin: 12mm;
+    }
+
+    html,
+    body {
+        width: 100% !important;
+        height: auto !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    /* Hide unnecessary interface elements */
+    .sidebar,
+    .topbar,
+    .report-banner,
+    .filter-card,
+    .report-actions,
+    .dashboard-footer {
+        display: none !important;
+    }
+
+    /* Remove dashboard layout restrictions */
+    .dashboard-layout,
+    .main-content,
+    .main {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        background: #ffffff !important;
+    }
+
+    .generated-report-card {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+    }
+
+    .report-heading {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .table-wrap {
+        width: 100% !important;
+        overflow: visible !important;
+    }
+
+    .generated-report-card table {
+        width: 100% !important;
+        min-width: 0 !important;
+        border-collapse: collapse;
+        table-layout: fixed;
+        font-size: 10px;
+    }
+
+    .generated-report-card th,
+    .generated-report-card td {
+        border: 1px solid #cccccc !important;
+        padding: 7px !important;
+        white-space: normal !important;
+        overflow-wrap: anywhere;
+        color: #000000 !important;
+    }
+
+    .generated-report-card th {
+        background: #fff0e0 !important;
+    }
+
+    thead {
+        display: table-header-group;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+
+    * {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
+
+.save-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}
+
+.save-btn.disabled {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Missing requirement status */
+.status-missing {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.status-missing .status-dot {
+    background: #dc2626;
+}
